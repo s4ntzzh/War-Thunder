@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iron Vanguard — Simulador 3D</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="top-bar" id="hangar-hud">
+    <div class="battle-box">
+      <button id="btn-battle" class="btn-battle">PARA A BATALHA!</button>
+      <select id="mode-select">
+        <option value="arcade">Batalhas Arcade</option>
+        <option value="realistic">Batalhas Realísticas</option>
+      </select>
+    </div>
+    <div class="resources">
+      <span>SL: 125.000</span>
+      <span>GE: 450</span>
+      <span>RP: 18.400</span>
+      <span class="pilot">Piloto_BR</span>
+    </div>
+  </header>
+
+  <aside class="inspector" id="inspector">
+    <h2 id="veh-name">MBT-Type A</h2>
+    <p id="veh-specs">Blindagem: 80/60/40 mm | Vel: 65 km/h | Recarga: 6.5s | 120mm | BR 8.3</p>
+    <div class="inspector-actions">
+      <button id="btn-xray">Modo Raio-X (X-Ray)</button>
+      <button id="btn-test-shot">Simular Tiro (X-Ray)</button>
+    </div>
+    <pre id="xray-log" class="log-box">Pronto para inspeção.</pre>
+  </aside>
+
+  <footer class="lineup" id="lineup">
+    <button data-slot="0" class="active">1. MBT-Type A<small>Pesquisa · Mod · Tripulação</small></button>
+    <button data-slot="1">2. Interceptor Mk.I<small>Pesquisa · Mod · Tripulação</small></button>
+  </footer>
+
+  <section id="spawn-screen" class="overlay hidden">
+    <div class="spawn-card">
+      <h2>Seleção de Spawn — Dominação (A, B, C)</h2>
+      <p class="hint">Dica: Em tanques, mire com a distância em mente; no avião, use o cursor (Mouse Aim) e evite estol.</p>
+      <div class="spawn-grid">
+        <label>Veículo da Lineup
+          <select id="spawn-vehicle">
+            <option value="0">MBT-Type A (Terrestre)</option>
+            <option value="1">Interceptor Mk.I (Aéreo)</option>
+          </select>
+        </label>
+        <label>Ponto de Spawn
+          <select id="spawn-point">
+            <option value="sul">Setor Sul (Flanco A/B)</option>
+            <option value="leste">Setor Leste (Rota C)</option>
+          </select>
+        </label>
+        <label>Munição
+          <select id="ammo-type">
+            <option value="APFSDS">APFSDS (Alta penetração)</option>
+            <option value="APHE">APHE (Explosivo pós-pen.)</option>
+            <option value="HE">HE (Alto explosivo)</option>
+          </select>
+        </label>
+        <label>Projéteis Carregados (afeta Ammo Rack)
+          <input id="ammo-count" type="number" min="4" max="40" value="20" />
+        </label>
+      </div>
+      <div class="spawn-actions">
+        <button id="btn-back-hangar" class="btn-secondary">Voltar ao Hangar</button>
+        <button id="btn-spawn" class="btn-battle">ENTRAR NA PARTIDA</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="battle-hud" class="hidden">
+    <div class="tickets-bar">
+      <span>ALIADOS: <strong id="tickets-ally">1000</strong></span>
+      <span id="capture-status">Zonas: A · B · C</span>
+      <span>INIMIGOS: <strong id="tickets-enemy">1000</strong></span>
+    </div>
+
+    <div id="reticle" class="reticle">
+      <div class="reticle-ring"></div>
+      <div id="telemetry-readout">400m · 800m · 1200m</div>
+    </div>
+
+    <div id="hit-cam" class="hit-cam hidden">
+      <div class="hit-cam-title">HIT CAM (X-RAY)</div>
+      <div id="hit-cam-body">Aguardando impacto...</div>
+    </div>
+
+    <div class="bottom-battle">
+      <div id="telemetry" class="telemetry">WASD: Mover · Mouse: Torre/Aim · Espaço: Disparar · C: Câmera · H: Hangar</div>
+      <canvas id="minimap" width="160" height="160"></canvas>
+      <div id="kill-feed" class="kill-feed"></div>
+    </div>
+  </div>
+
+  <canvas id="viewport"></canvas>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
