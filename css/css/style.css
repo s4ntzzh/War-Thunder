@@ -1,0 +1,94 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #070b12; color: #e5e7eb; }
+#viewport { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.hidden { display: none !important; }
+
+.top-bar {
+  position: fixed; top: 14px; left: 14px; right: 14px; z-index: 10;
+  display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
+}
+.battle-box, .resources { pointer-events: auto; display: flex; gap: 10px; align-items: center; }
+.battle-box { flex-direction: column; margin: 0 auto; }
+.btn-battle {
+  background: linear-gradient(180deg, #f97316, #dc2626);
+  color: #fff; border: 0; padding: 12px 28px; border-radius: 6px;
+  font-weight: 800; letter-spacing: 0.06em; cursor: pointer;
+}
+.resources span, select, input, button {
+  background: rgba(15, 23, 42, 0.85); color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 6px; padding: 6px 10px;
+}
+
+.inspector {
+  position: fixed; top: 96px; left: 14px; width: 290px; z-index: 10;
+  background: rgba(10, 15, 26, 0.86); border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+}
+.inspector-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.inspector button { cursor: pointer; }
+.log-box {
+  background: #05080f; padding: 8px; border-radius: 6px; font-size: 12px;
+  white-space: pre-wrap; color: #93c5fd; max-height: 120px; overflow: auto;
+}
+
+.lineup {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 10;
+  display: flex; gap: 10px;
+}
+.lineup button {
+  cursor: pointer; min-width: 190px; text-align: left; display: flex; flex-direction: column; gap: 2px;
+}
+.lineup button.active { border-color: #f97316; box-shadow: 0 0 0 1px #f97316; }
+.lineup small { color: #94a3b8; font-size: 11px; }
+
+.overlay {
+  position: fixed; inset: 0; z-index: 20; background: rgba(4, 7, 13, 0.88);
+  display: grid; place-items: center;
+}
+.spawn-card {
+  width: min(640px, 92vw); background: #0f172a; border: 1px solid #334155;
+  border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 14px;
+}
+.hint { color: #94a3b8; font-size: 13px; }
+.spawn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.spawn-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.spawn-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.btn-secondary { cursor: pointer; }
+
+.tickets-bar {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 10;
+  display: flex; gap: 24px; background: rgba(10, 15, 26, 0.85); padding: 8px 18px;
+  border-radius: 8px; border: 1px solid #334155; font-size: 13px;
+}
+.reticle {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9;
+  display: grid; place-items: center;
+}
+.reticle-ring {
+  width: 90px; height: 90px; border: 1px solid rgba(74, 222, 128, 0.75); border-radius: 50%;
+}
+#telemetry-readout {
+  position: absolute; margin-top: 130px; font-size: 12px; color: #86efac;
+  background: rgba(0, 0, 0, 0.55); padding: 2px 8px; border-radius: 4px;
+}
+.hit-cam {
+  position: fixed; top: 14px; right: 14px; width: 250px; z-index: 12;
+  background: rgba(10, 15, 26, 0.92); border: 1px solid #f97316; border-radius: 8px; padding: 10px;
+}
+.hit-cam-title { font-size: 11px; font-weight: 700; color: #fb923c; margin-bottom: 6px; }
+#hit-cam-body { font-size: 12px; white-space: pre-wrap; }
+
+.bottom-battle {
+  position: fixed; bottom: 14px; left: 14px; right: 14px; z-index: 10;
+  display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;
+}
+.telemetry {
+  background: rgba(10, 15, 26, 0.85); padding: 8px 12px; border-radius: 6px; font-size: 12px;
+}
+#minimap {
+  background: rgba(6, 10, 18, 0.9); border: 1px solid #475569; border-radius: 6px;
+}
+.kill-feed {
+  width: 260px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; text-align: right;
+}
+.kill-feed div { background: rgba(15, 23, 42, 0.88); padding: 5px 8px; border-radius: 4px; }
